@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nst
 // @namespace    seintz.torn.nst
-// @version      2.3.15
+// @version      2.3.16
 // @author       seintz [2460991]
 // @description  handful of scripts packed as one
 // @license      GPL-3.0-or-later
@@ -1643,14 +1643,14 @@
 	;const r=null==(e=null==i?void 0:i.refills)?void 0:e.energy_refill_used,a=null==(n=null==i?void 0:i.refills)?void 0:n.nerve_refill_used
 	;["energy","nerve"].forEach(t=>{
 	const e=oa[t],n="energy"===t?r:a,i=function(t,e){var n
-	;const o=e+' p[class^="bar-name"]',i=t.querySelector(o)
+	;const o=e+' p[class^="barName"]',i=t.querySelector(o)
 	;return (null==(n=null==i?void 0:i.parentElement)?void 0:n.parentElement)??null
 	}(o,e.selector);var s,c
 	;i&&(i.hasAttribute("href")&&i.removeAttribute("href"),s=i,
 	c=e.link,s.dataset.nstRefillListener||(s.addEventListener("click",()=>window.open(c,"_blank")),
 	s.dataset.nstRefillListener="1"),function(t,e,n){if(n)return
 	;const o="energy"===e?"text-nstgreen":"text-nstred";t.classList.add(o);
-	}(i.querySelector('p[class^="bar-name"]'),t,n));});}const ra=[{
+	}(i.querySelector('p[class^="barName"]'),t,n));});}const ra=[{
 	key:"refillreminder",name:"refill reminder",
 	description:"highlight energy and nerve bar if refills haven't been used",
 	onpage:Q.All,category:V.All,enabled:false,readyStates:["interactive"],
@@ -1959,7 +1959,8 @@
 	}),t.json=async()=>o,t.text=async()=>JSON.stringify(o),t}function Is(t){
 	const e=["married","company","faction"],n=function(){
 	const t=Object.entries(f()).filter(([t,e])=>t.includes("filter")&&true===e).map(([t])=>t.replace("filter",""))
-	;return t.includes("travel")&&t.push("abroad"),t.push("fallen","federal"),t
+	;return t.includes("travel")&&t.push("abroad","hiding"),
+	t.push("fallen","federal"),t
 	}(),o=t instanceof HTMLElement?t:document.querySelector(rt)
 	;o&&o.querySelectorAll('li[class^="user"]').forEach(t=>{
 	const o=[...[...t.querySelectorAll("a[aria-label]")].filter(t=>{var n
